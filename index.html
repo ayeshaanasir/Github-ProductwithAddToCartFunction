@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Canin - Cat Food Store</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    nav {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #ff6f00;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      text-align: center;
+      padding: 10px;
+      background-color: #fff;
+    }
+
+    .logo img {
+      height: 90px;
+    }
+
+    .links {
+      text-align: center;
+      background-color: #ff6f00;
+      padding: 15px 0;
+    }
+
+    .links ul {
+      padding: 0;
+      margin: 0;
+    }
+
+    .links li {
+      display: inline;
+      margin: 40px;
+    }
+
+    .links a {
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      color: #ffe0b2;
+    }
+
+    .main-content {
+      display: flex;
+      width: 100%;
+    }
+
+    .products-section {
+      flex: 3;
+      padding: 40px;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .product-card p {
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .product-card button {
+      background-color: #ff6f00;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .product-card button:hover {
+      background-color: #e65c00;
+    }
+
+    .cart-section {
+      flex: 1;
+      background: #fff;
+      border-left: 1px solid #ddd;
+      padding: 20px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+    }
+
+    .cart-section h2 {
+      text-align: center;
+      color: #222;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      padding: 6px;
+    }
+
+    th {
+      background-color: #ff6f00;
+      color: white;
+    }
+
+    .remove-btn {
+      background-color: crimson;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: darkred;
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .main-content {
+        flex-direction: column;
+      }
+      .cart-section {
+        position: relative;
+        height: auto;
+        border-left: none;
+        border-top: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_E9xPEQJDL93_4BlcGpIuWhWByjfhkEWk-g&s" alt="logo">
+    </div>
+    <div class="links">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#aboutus">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#stores">Stores</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <section class="products-section" id="products">
+      <div class="product-card">
+        <img src="first.webp" alt="Persian Adult Cat Food">
+        <h3>Royal Canin Persian Adult</h3>
+        <p>Rs 2200</p>
+        <button onclick="addToCart('Royal Canin Persian Adult', 2200)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="second.webp" alt="Persian Kitten Food">
+        <h3>Royal Canin Persian Kitten</h3>
+        <p>Rs 4000</p>
+        <button onclick="addToCart('Royal Canin Persian Kitten', 4000)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="third.webp" alt="Hair & Skin Food">
+        <h3>Royal Canin Hair & Skin</h3>
+        <p>Rs 3200</p>
+        <button onclick="addToCart('Royal Canin Hair & Skin', 3200)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="fourth.webp" alt="Kitten Food">
+        <h3>Royal Canin Kitten Dry Food</h3>
+        <p>Rs 2600</p>
+        <button onclick="addToCart('Royal Canin Kitten Dry Food', 2600)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="fifth.webp" alt="Adult Cat Food">
+        <h3>Royal Canin FIT 32 Adult Food</h3>
+        <p>Rs 2900</p>
+        <button onclick="addToCart('Royal Canin FIT 32 Adult Food', 2900)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="sixth.webp" alt="SO Cat Food">
+        <h3>Royal Canin Mother & Baby Cat Food</h3>
+        <p>Rs 2600</p>
+        <button onclick="addToCart('Royal Canin Mother & Baby Cat Food', 2600)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="seeventh.webp" alt="Hairball Food">
+        <h3>Royal Canin Hairball Control</h3>
+        <p>Rs 3000</p>
+        <button onclick="addToCart('Royal Canin Hairball Control', 3000)">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="eighth.webp" alt="Renal Food">
+        <h3>Royal Canin Renal Cat Food</h3>
+        <p>Rs 2800</p>
+        <button onclick="addToCart('Royal Canin Renal Cat Food', 2800)">Add to Cart</button>
+      </div>
+    </section>
+
+    <aside class="cart-section">
+      <h2>My Cart</h2>
+      <table id="cartTable">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <div class="total" id="totalPrice">Total: Rs 0</div>
+    </aside>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(itemName, price) {
+      try {
+        if (!itemName || price <= 0 || isNaN(price)) throw "Invalid product info";
+        let existing = cart.find(i => i.name === itemName);
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({ name: itemName, price: price, qty: 1 });
+        }
+        updateCart();
+      } catch (err) {
+        alert("Error: " + err);
+      }
+    }
+
+    function updateCart() {
+      const cartBody = document.getElementById("cartBody");
+      cartBody.innerHTML = "";
+      let total = 0;
+
+      for (let item of cart) {
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+        cartBody.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>Rs ${subtotal}</td>
+            <td><button class="remove-btn" onclick="removeItem('${item.name}')">X</button></td>
+          </tr>`;
+      }
+
+      document.getElementById("totalPrice").textContent = `Total: Rs ${total}`;
+    }
+
+    function removeItem(name) {
+      cart = cart.filter(i => i.name !== name);
+      updateCart();
+    }
+  </script>
+</body>
+</html>
